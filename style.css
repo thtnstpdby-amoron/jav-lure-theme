@@ -1,0 +1,147 @@
+/*
+Theme Name: Jav Lure Custom
+Theme URI: http://localhost
+Author: The Architect
+Description: Custom high-performance theme for Jav Lure Topwater & Stickbaits. Built with native blocks.
+Version: 1.0
+Text Domain: javlure
+*/
+
+/* Custom CSS will go down here later, but for now, this ID card is all we need. */
+
+/* Import Google Fonts for the premium typography */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Montserrat:wght@800;900&display=swap');
+
+/* =========================================
+   MOBILE FIRST (Smartphones)
+   ========================================= */
+
+.jav-hero-container {
+    position: relative;
+    width: 100%;
+    min-height: 100vh; /* Forces the hero to fill the phone screen */
+    background-image: url('http://localhost:8080/wp-content/uploads/2026/04/hero-image.png'); /* Update this URL */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    color: #ffffff;
+}
+
+/* Master Overlay: Dark on top/bottom for mobile text legibility */
+.jav-hero-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.8) 100%);
+    z-index: 1;
+}
+
+.jav-hero-content-wrapper {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column; /* Stacked layout for phones */
+    width: 100%;
+    max-width: 1400px;
+    padding: 2rem 1.5rem;
+    gap: 3rem;
+}
+
+/* Text Container */
+.jav-hero-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    order: 1; /* Forces text to the TOP of the phone screen */
+}
+
+.jav-hero-logo {
+    width: 120px;
+    margin-bottom: 1.5rem;
+}
+
+.jav-hero-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+    text-transform: capitalize;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.9);
+}
+
+.jav-hero-description {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #e0e0e0;
+    max-width: 400px;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.9);
+}
+
+/* Lures Container */
+.jav-hero-visuals {
+    display: flex;
+    flex-direction: row; /* Places the two lures side-by-side on mobile */
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    order: 2; /* Forces lures to the BOTTOM of the phone screen */
+}
+
+.jav-lure-img {
+    width: 45%; /* Keeps them from overflowing the screen */
+    max-width: 300px;
+    height: auto;
+    /* This applies the 3D shadow dynamically, no Photoshop required */
+    filter: drop-shadow(15px 20px 20px rgba(0,0,0,0.8)); 
+}
+
+
+/* =========================================
+   DESKTOP VIEW (Widescreen override)
+   ========================================= */
+
+@media (min-width: 768px) {
+    
+    /* Changes gradient to darken the left and right sides, clear in the middle */
+    .jav-hero-overlay {
+        background: linear-gradient(to right, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 40%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.9) 100%);
+    }
+
+    .jav-hero-content-wrapper {
+        flex-direction: row; /* Flips from stacked to side-by-side */
+        justify-content: space-between;
+        padding: 4rem;
+    }
+
+    .jav-hero-text {
+        order: 2; /* Pushes text to the RIGHT side */
+        align-items: flex-end; /* Right-aligns the logo and text block */
+        text-align: right;
+        width: 50%;
+    }
+
+    .jav-hero-logo {
+        width: 150px;
+    }
+
+    .jav-hero-title {
+        font-size: 2.5rem;
+    }
+
+    .jav-hero-visuals {
+        order: 1; /* Pushes lures to the LEFT side */
+        width: 50%;
+        justify-content: flex-start;
+        gap: 2rem;
+    }
+
+    .jav-lure-img {
+        width: auto;
+        max-height: 450px;
+    }
+}
